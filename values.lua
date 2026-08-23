@@ -30,12 +30,13 @@ local Values = {
    },
 
    ["Evergreen"] = {
-        Value = 2500,
-        Range = "N/A",
-        Stability = "Stable",
-        Demand = 5,
-        Rarity = 4,
-        Change = "-25"
+    Value = 2600,
+    Range = "N/A",
+    Stability = "Stable",
+    Demand = 5,
+    Rarity = 4,
+    Change = "+50"
+
    },
 
    ["Turkey"] = {
