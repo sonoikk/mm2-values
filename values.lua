@@ -48,6 +48,24 @@ local Values = {
         Change = "-25"
    },
 
+   ["Alienbeam"] = {
+    Value = 2500,
+    Range = "2500 - 2750",
+    Stability = "Overpaid For",
+    Demand = 6,
+    Rarity = 4,
+    Change = "+150"
+},
+
+   ["Raygun"] = {
+   Value = 2000,
+   Range = "2000 - 2100",
+   Stability = "Overpaid For",
+   Demand = 6,
+   Rarity = 3,
+   Change = "+100"
+   },
+
    ["Vampire's Gun"] = {
         Value = 1950,
         Range = "N/A",
@@ -55,15 +73,6 @@ local Values = {
         Demand = 5,
         Rarity = 4,
         Change = "+25"
-   },
-
-   ["Alienbeam"] = {
-        Value = 1850,
-        Range = "N/A",
-        Stability = "Stable",
-        Demand = 5,
-        Rarity = 4,
-        Change = "-25"
    },
 
    ["Darkshot"] = {
@@ -82,15 +91,6 @@ local Values = {
         Demand = 6,
         Rarity = 4,
         Change = "+25"
-   },
-
-   ["Raygun"] = {
-        Value = 1550,
-        Range = "1550 - 1600",
-        Stability = "Overpaid For",
-        Demand = 6,
-        Rarity = 3,
-        Change = "+50"
    },
 
    ["Blossom"] = {
