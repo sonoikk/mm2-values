@@ -1,8 +1,25 @@
-import os
 import re
 import sys
-import requests
 from bs4 import BeautifulSoup
+
+try:
+    import cloudscraper
+    scraper = cloudscraper.create_scraper(
+        browser={"browser": "chrome", "platform": "windows", "desktop": True}
+    )
+except ImportError:
+    import requests
+    scraper = requests.Session()
+    scraper.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://supremevaluelist.com/",
+    })
 
 URLS = [
     "https://supremevaluelist.com/mm2/godlies",
@@ -12,16 +29,6 @@ URLS = [
     "https://supremevaluelist.com/mm2/sets",
     "https://supremevaluelist.com/mm2/misc",
 ]
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-}
 
 
 def parse_number(text):
@@ -68,13 +75,11 @@ def extract_items_from_html(html, category):
 
 def main():
     all_items = {}
-    session = requests.Session()
-    session.headers.update(HEADERS)
 
     for url in URLS:
         category = url.rstrip("/").split("/")[-1].capitalize()
         try:
-            resp = session.get(url, timeout=20)
+            resp = scraper.get(url, timeout=20)
             print(f"[{category}] GET {url} -> status {resp.status_code}")
             if resp.status_code != 200:
                 continue
